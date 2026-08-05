@@ -1,0 +1,48 @@
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:latest
+    environment:
+      - MYSQL_DATABASE=Devops
+      - MYSQL_ROOT_PASSWORD=root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - two-tier
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+  flask-app:
+    image: cuoda/two-tier-backend:latest
+    container_name: two-tier-app
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_PASSWORD=root
+      - MYSQL_USER=root
+      - MYSQL_DB=Devops
+    ports:
+      - "5000:5000"
+    networks:
+      - two-tier
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5000 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+
+volumes:
+  mysql-data:
+
+networks:
+  two-tier:
