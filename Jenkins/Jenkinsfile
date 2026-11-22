@@ -1,0 +1,27 @@
+pipeline {
+    agent {label 'navneet'}
+
+    stages {
+        stage('Hello') {
+            steps {
+                echo 'Hello World'
+            }
+        }
+        stage('create-folder') {
+            steps {
+                sh "mkdir -p world"
+            }
+        }
+        stage('create-file') {
+            steps {
+                sh "touch world/hello.txt"
+            }
+        }
+        stage('print navneet') {
+          steps {
+            echo 'navneet'
+          }
+        }
+
+    }
+}
