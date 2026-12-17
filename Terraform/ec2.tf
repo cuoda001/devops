@@ -40,11 +40,11 @@ resource "aws_security_group" "my_security_groups" {
 resource "aws_instance" "terra-automate-aws_instance" {
   key_name = aws_key_pair.terra-key-ec2.key_name
   security_groups = [aws_security_group.my_security_groups.name, "default"]
-  instance_type = "t2.micro"
-  ami = "ami-03db9d0d2480429f1"
+  instance_type = var.ec2_instance_type
+  ami = var.ec2_ami_id
 
   root_block_device {
-    volume_size = 15
+    volume_size = var.ec2_root_storage_size
     volume_type = "gp3"
   }
 
