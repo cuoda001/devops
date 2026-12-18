@@ -38,18 +38,27 @@ resource "aws_security_group" "my_security_groups" {
 }
 
 resource "aws_instance" "terra-automate-aws_instance" {
+  #count = 2 # meta argument
+
+  for_each = tomap({
+    automate-micro = "t2.micro"
+    automate-medium = "t2.medium"
+  })
+
+depends_on = [ aws_security_group.my_security_groups ]
+
   key_name = aws_key_pair.terra-key-ec2.key_name
   security_groups = [aws_security_group.my_security_groups.name, "default"]
-  instance_type = var.ec2_instance_type
+  instance_type = each.value
   ami = var.ec2_ami_id
-
+  user_data = file("install_nginx.sh")
   root_block_device {
     volume_size = var.ec2_root_storage_size
     volume_type = "gp3"
   }
 
   tags = {
-    name = "terra-automate-aws_instance"
+    Name = each.key
 
   }
 }
