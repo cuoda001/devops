@@ -1,4 +1,17 @@
-.terraform
-.terraform.lock.hcl
+# Terraform working directory
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Local variables
+*.tfvars
+*.tfvars.json
+
+# Sensitive private keys
 terra-key-ec2
 terra-key-ec2.pub
+/.terraform.lock.hcl
+remote-infra/.terraform.lock.hcl
+terraform-modules-app/.terraform.lock.hcl

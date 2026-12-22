@@ -1,16 +1,20 @@
 variable "ec2_instance_type" {
   default = "t2.micro"
-  type = string
+  type    = string
 }
 
-variable "ec2_root_storage_size" {
-  default = 20
-  type = number
+variable "ec2_default_root_storage_size" {
+  default = 10
+  type    = number
 }
 
 variable "ec2_ami_id" {
   default = "ami-03db9d0d2480429f1"
-  type = string
+  type    = string
 }
 
+variable "env" {
+  default = "prod"
+  type    = string
+}
 
