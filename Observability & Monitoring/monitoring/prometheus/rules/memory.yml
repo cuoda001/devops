@@ -1,0 +1,42 @@
+groups:
+  - name: memory_monitoring
+    interval: 15s
+
+    rules:
+      # Memory usage above 85%
+      - alert: HighMemoryUsage
+        expr: |
+          100 * (
+            1 -
+            node_memory_MemAvailable_bytes /
+            node_memory_MemTotal_bytes
+          ) > 85
+
+        for: 5m
+
+        labels:
+          severity: warning
+          category: memory
+
+        annotations:
+          summary: "High memory usage detected"
+          description: "Memory usage on {{ $labels.instance }} is above 85% for 5 minutes."
+
+      # Memory usage above 95%
+      - alert: CriticalMemoryUsage
+        expr: |
+          100 * (
+            1 -
+            node_memory_MemAvailable_bytes /
+            node_memory_MemTotal_bytes
+          ) > 95
+
+        for: 2m
+
+        labels:
+          severity: critical
+          category: memory
+
+        annotations:
+          summary: "Critical memory usage detected"
+          description: "Memory usage on {{ $labels.instance }} is above 95% for 2 minutes."

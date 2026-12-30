@@ -1,0 +1,50 @@
+groups:
+  - name: disk_monitoring
+    interval: 15s
+
+    rules:
+      # Disk usage above 85%
+      - alert: HighDiskUsage
+        expr: |
+          100 * (
+            1 -
+            node_filesystem_avail_bytes{
+              fstype!~"tmpfs|devtmpfs|squashfs|overlay"
+            } /
+            node_filesystem_size_bytes{
+              fstype!~"tmpfs|devtmpfs|squashfs|overlay"
+            }
+          ) > 85
+
+        for: 5m
+
+        labels:
+          severity: warning
+          category: disk
+
+        annotations:
+          summary: "High disk usage detected"
+          description: "Disk usage on {{ $labels.instance }} at {{ $labels.mountpoint }} is above 85%."
+
+      # Disk usage above 95%
+      - alert: CriticalDiskUsage
+        expr: |
+          100 * (
+            1 -
+            node_filesystem_avail_bytes{
+              fstype!~"tmpfs|devtmpfs|squashfs|overlay"
+            } /
+            node_filesystem_size_bytes{
+              fstype!~"tmpfs|devtmpfs|squashfs|overlay"
+            }
+          ) > 95
+
+        for: 2m
+
+        labels:
+          severity: critical
+          category: disk
+
+        annotations:
+          summary: "Critical disk usage detected"
+          description: "Disk usage on {{ $labels.instance }} at {{ $labels.mountpoint }} is above 95%."

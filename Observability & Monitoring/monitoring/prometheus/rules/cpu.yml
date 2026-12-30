@@ -1,0 +1,42 @@
+groups:
+  - name: cpu_monitoring
+    interval: 15s
+
+    rules:
+      # CPU usage above 80%
+      - alert: HighCPUUsage
+        expr: |
+          100 * (
+            1 - avg by (instance) (
+              rate(node_cpu_seconds_total{mode="idle"}[5m])
+            )
+          ) > 80
+
+        for: 5m
+
+        labels:
+          severity: warning
+          category: cpu
+
+        annotations:
+          summary: "High CPU usage detected"
+          description: "CPU usage on {{ $labels.instance }} is above 80% for 5 minutes."
+
+      # CPU usage above 95%
+      - alert: CriticalCPUUsage
+        expr: |
+          100 * (
+            1 - avg by (instance) (
+              rate(node_cpu_seconds_total{mode="idle"}[5m])
+            )
+          ) > 95
+
+        for: 2m
+
+        labels:
+          severity: critical
+          category: cpu
+
+        annotations:
+          summary: "Critical CPU usage detected"
+          description: "CPU usage on {{ $labels.instance }} is above 95% for 2 minutes."
